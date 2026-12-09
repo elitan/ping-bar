@@ -45,7 +45,7 @@ swift test               # run the tests
 
 | Metric | Green | Orange | Red |
 |--------|-------|--------|-----|
-| Signal | >-50 dBm | >-70 dBm | ≤-70 dBm |
+| Signal | ≥-50 dBm | ≥-70 dBm | <-70 dBm |
 | Loss | 0% | <5% | ≥5% |
 
 Latency fades smoothly from green at 0 ms to red at 200 ms and above, based on a weighted average of recent pings. A failed ping shows red.

@@ -1,7 +1,6 @@
-import Foundation
 import CoreWLAN
 
-struct WiFiInfo: Equatable {
+struct WiFiInfo: Equatable, Sendable {
     let ssid: String?
     let rssi: Int
     let noise: Int
@@ -10,10 +9,13 @@ struct WiFiInfo: Equatable {
     let linkRate: Double
 
     static func current() -> WiFiInfo? {
-        guard let interface = CWWiFiClient.shared().interface(), interface.powerOn() else { return nil }
+        guard let interface = CWWiFiClient.shared().interface(),
+              interface.powerOn(),
+              let channel = interface.wlanChannel(),
+              interface.activePHYMode() != .modeNone else { return nil }
 
         // 6 GHz reuses channel numbers from the other bands, so ask CoreWLAN for the band directly.
-        let channelBand = interface.wlanChannel()?.channelBand
+        let channelBand = channel.channelBand
         let band: String
         switch channelBand {
         case .band2GHz: band = "2.4 GHz"

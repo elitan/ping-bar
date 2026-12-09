@@ -28,5 +28,16 @@
     <string>PingBar needs location access to display the WiFi network name (SSID).</string>
     <key>NSLocationUsageDescription</key>
     <string>PingBar needs location access to display the WiFi network name (SSID).</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>captive.apple.com</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
 </dict>
 </plist>
